@@ -649,6 +649,23 @@ function wave(x0, x1, y, n, amp){
   return d;
 }
 
+/* motto around the rim, one glyph at a time (Safari mis-renders textPath + textLength) */
+function rim(str, fill){
+  const w = ch => ch===" " ? .5 : ch==="·" ? .6 : 1;
+  const chars = [...str], units = chars.reduce((t,ch)=>t+w(ch),0);
+  const step = Math.min(11.5, 262/units), span = units*step;
+  let a = -90 - span/2, out = "";
+  for (const ch of chars) {
+    const mid = a + w(ch)*step/2;
+    if (ch !== " ") {
+      const [x,y] = P(140, mid*D);
+      out += `<text x="${x}" y="${y}" font-size="26" fill="${fill}" text-anchor="middle" transform="rotate(${(mid+90).toFixed(2)} ${x} ${y})">${ch}</text>`;
+    }
+    a += w(ch)*step;
+  }
+  return out;
+}
+
 function coin(k, small){
   const c = C[k], p = PAL[k], id = "c"+k+(small===true?"s":small||"");
   const reeds = Array.from({length:144},(_,j)=>{const a=j/144*2*Math.PI,[x1,y1]=P(189,a),[x2,y2]=P(198,a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}).join("");
@@ -675,7 +692,6 @@ function coin(k, small){
     <linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".5" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
     <radialGradient id="${id}h"><stop offset="0" stop-color="var(--g)" stop-opacity=".42"/><stop offset="1" stop-color="var(--g)" stop-opacity="0"/></radialGradient>
     <filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <path id="${id}t" d="M 92.8 290 A 140 140 0 1 1 307.2 290"/>
   </defs>
   <circle cx="200" cy="200" r="199" fill="url(#${id}e)"/>
   <g stroke="var(--m3)" stroke-width="1.6" opacity=".55">${reeds}</g>
@@ -688,8 +704,8 @@ function coin(k, small){
   <circle class="halo" cx="200" cy="200" r="122" fill="url(#${id}h)"/>
   <g fill="none" stroke="var(--m1)" stroke-width="1" opacity=".14"><path d="${tri(118,false)}"/><path d="${tri(118,true)}"/></g>
   ${constel}
-  <text font-size="26" fill="#000" opacity=".55" transform="translate(1.4 1.8)"><textPath href="#${id}t" startOffset="50%" text-anchor="middle" textLength="600" lengthAdjust="spacing">${c.rim}</textPath></text>
-  <text font-size="26" fill="var(--m1)"><textPath href="#${id}t" startOffset="50%" text-anchor="middle" textLength="600" lengthAdjust="spacing">${c.rim}</textPath></text>
+  <g opacity=".55" transform="translate(1.4 1.8)">${rim(c.rim,"#000")}</g>
+  ${rim(c.rim,"var(--m1)")}
   <g fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}b)">${G}</g>
   <circle cx="200" cy="348" r="25" fill="var(--m3)" stroke="var(--m1)" stroke-width="1.4" opacity=".9"/>
   <text x="200" y="355" font-size="19" text-anchor="middle" fill="var(--g)">${c.n}</text>
