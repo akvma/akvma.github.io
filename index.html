@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tre monete</title>
+<meta name="claude:search" content="Tre pagine regalo, una per ogni moneta: un motto latino inciso su una moneta disegnata, la sua traduzione e una guida completa a un'esperienza di benessere (vasca di galleggiamento, ossigeno iperbarico, luce rossa): cos'è, come si svolge, cosa fare prima, durante e dopo, domande frequenti. Stile moneta romana con capitali incise, ogni pagina nel suo colore. Disponibile in italiano, inglese e spagnolo. Simile a un biglietto regalo o a una piccola guida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and elegant: a gift to open, then a guide to keep
+   IDEA a Roman coin: each page is the coin he holds in his hand, flipped over to read
+   PICTURE the coin itself, large, motto engraved round the rim, symbol in the field
+   COLOUR dark worn metal coins with one glowing alchemical sign each: sea blue/cyan, slate/ice, ember red
+   TYPE Cinzel (Roman inscriptional capitals) + Source Sans 3
+   LAYOUT coin and motto share the first screen; below, section links, then one calm reading column per section in alternating bands */
+:root{color-scheme:dark;--bg:#0b2f4a;--deep:#07223a;--ink:#eef5fa;--soft:#b9d0df;--acc:#8fd3ff;--m1:#f4f7f9;--m2:#a9b6c0;--m3:#6c7a86;--line:rgba(255,255,255,.16)}
+body[data-c=ii]{--bg:#1a242d;--deep:#111920;--ink:#eef3f7;--soft:#aebdca;--acc:#cfe9ff;--line:rgba(255,255,255,.16)}
+body[data-c=iii]{--bg:#3d070c;--deep:#270407;--ink:#fff1f1;--soft:#f2bcbc;--acc:#ff6b62;--m1:#ff9a8e;--m2:#e0352e;--m3:#8e1218;--line:rgba(255,255,255,.18)}
+body[data-c=home]{--bg:#14181c;--deep:#0d1013;--ink:#f1f1ef;--soft:#b8bcbf;--acc:#e8e8e6;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band.alt{background:var(--deep)}
+.wrap{max-width:1100px;margin:0 auto}
+.read{max-width:760px;margin:0 auto}
+h1,h2,h3,.cap{font-family:Cinzel,"Times New Roman",serif;font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 16px}
+h3{font-size:18px;margin:22px 0 4px}
+.tr{font-size:clamp(19px,2.4vw,23px);color:var(--soft);font-style:italic;margin:0 0 22px}
+p{margin:0 0 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.coin{width:100%;max-width:440px;aspect-ratio:1;justify-self:center;filter:drop-shadow(0 20px 36px rgba(0,0,0,.55))}
+.coin svg{width:100%;height:100%;display:block}
+svg text{font-family:Cinzel,serif;font-weight:700}
+.exp{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;margin-bottom:18px;color:var(--soft);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:22px 0 0}
+.facts div{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts span{display:block;font-size:14px;color:var(--soft)}
+.facts strong{font-family:Cinzel,serif;font-size:21px;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:0 auto}
+.toc button{font:600 15px "Source Sans 3",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.toc button:hover{border-color:var(--acc)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 20px 56px}
+ol.steps li::before{content:counter(s,upper-roman);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-family:Cinzel,serif;font-weight:700;font-size:14px}
+b.t{display:block;font-weight:600}
+ul.chk{list-style:none;margin:0 0 6px;padding:0}
+ul.chk li{padding:11px 0 11px 30px;border-top:1px solid var(--line);position:relative}
+ul.chk li::before{content:"";position:absolute;left:4px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.gen{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;font-weight:400;white-space:nowrap}
+.qa{border-top:1px solid var(--line);padding:14px 0}
+.qa b{display:block;font-family:Cinzel,serif;font-size:17px;margin-bottom:4px}
+.qa p{margin:0}
+.note{font-size:15px;color:var(--soft);border-left:2px solid var(--acc);padding-left:14px;margin-top:18px}
+.where{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.where address{font-style:normal}
+nav.other{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+nav.other a,.pick a{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 6px;font-weight:600}
+nav.other a:hover,.pick a:hover{border-color:var(--acc)}
+nav.other span{width:36px;height:36px;display:block;flex:none}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px}
+.pick a{flex-direction:column;border-radius:24px;padding:22px 18px 20px;text-align:center;gap:6px}
+.pick svg{width:100%;max-width:220px;aspect-ratio:1;transition:transform .5s}
+.pick a:hover svg{transform:rotate(-8deg) scale(1.03)}
+.pick .cap{font-size:18px}
+.pick small{color:var(--soft);font-size:15px}
+footer{font-size:14px;color:var(--soft)}
+.langbar{padding:14px max(5vw,16px) 0}
+.langbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.langs{display:flex;gap:6px}
+.coins{display:flex;gap:10px}
+.coins a{display:block;width:48px;height:48px;border-radius:50%;opacity:.6;transition:opacity .2s,transform .2s}
+.coins a:hover{opacity:1;transform:rotate(-10deg)}
+.coins a[aria-current=page]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.coins svg{width:100%;height:100%;display:block}
+.langbar button{font:600 14px "Source Sans 3",sans-serif;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:999px;min-width:44px;min-height:44px;cursor:pointer}
+.langbar button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.langbar button:hover{border-color:var(--acc)}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.halo{animation:pulse 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.halo{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.hero,.where{grid-template-columns:minmax(0,1fr)}.coin{max-width:320px}.pick{grid-template-columns:minmax(0,1fr)}.pick svg{max-width:200px}}
+</style>
+</head>
+<body data-c="home">
+<main id="app"></main>
+<noscript><p class="band">Questa pagina ha bisogno di JavaScript.</p></noscript>
+<script>
+{
+/* item: [titolo, testo, consiglioGenerale?] */
+const L = {
+it: {
+  i: {
+    n: "I", motto: "Fluctuat nec mergitur", rim: "FLUCTUAT · NEC · MERGITUR",
+    tr: "È sbattuto dalle onde, ma non affonda.",
+    exp: "Float · 60 minuti in vasca",
+    why: "È il motto della città di Parigi, nato per una nave che resiste alla tempesta. Nella vasca di sale succede qualcosa di simile: galleggi senza fare alcuno sforzo, e per un'ora niente ti tira giù.",
+    facts: [["In vasca","60 min"],["Sale di Epsom","≈575 kg"],["Al centro, in tutto","≈1 h 40"],["Upgrade","90 min*"]],
+    what: [
+      "Una vasca chiusa e privata, il «pod», abbastanza grande da starci disteso comodo. Dentro c'è acqua con circa 575 kg di sale di Epsom (solfato di magnesio) disciolto: è così densa che il corpo galleggia da solo, con viso, petto e piedi fuori dall'acqua, senza muovere un muscolo.",
+      "L'idea è togliere al cervello quasi tutti gli stimoli: niente gravità da gestire, niente luce, niente rumore. Si chiama deprivazione sensoriale (in inglese anche REST, Restricted Environmental Stimulation Therapy). La prima vasca di questo tipo la costruì il neuroscienziato John C. Lilly nel 1954.",
+      "Luci e musica dentro la vasca sono opzionali: puoi tenerle accese all'inizio e spegnerle quando ti senti a tuo agio. Il coperchio si apre quando vuoi. Tra un ospite e l'altro la vasca viene svuotata e riempita."
+    ],
+    steps: [
+      ["Arrivo","La prima volta arriva 15 minuti prima dell'orario prenotato (le volte dopo bastano 5). Prima della prima seduta devi aver firmato il modulo di liberatoria che ti mandano per mail e SMS quando prenoti."],
+      ["Spiegazione","Lo staff ti accompagna e ti spiega tutto il procedimento."],
+      ["Doccia","Nella tua stanza privata fai una doccia per togliere oli, profumi e sporco. Metti i tappi per le orecchie (li forniscono loro)."],
+      ["In vasca","Entri, ti distendi e ti lasci andare. All'inizio serve un po' per abituarsi: concentrati sul respiro. Addormentarsi è sicuro, si continua a galleggiare."],
+      ["Fine","La musica nella vasca ti avvisa che l'ora è finita. Esci con calma."],
+      ["Seconda doccia e relax","Doccia per togliere tutto il sale, poi puoi restare nella sala relax con una tisana. Per cambio e docce calcola circa 25 minuti oltre all'ora in vasca."]
+    ],
+    before: [
+      {h:"Nei giorni prima", items:[
+        ["Tinta per capelli","Niente tinta nei 14 giorni prima."],
+        ["Abbronzanti","Niente spray tan nelle 48 ore prima."],
+        ["Tatuaggi","Se ne hai fatto uno nuovo, aspetta almeno 30 giorni o che sia guarito del tutto."]
+      ]},
+      {h:"Il giorno stesso", items:[
+        ["Niente caffè né alcol","Evita caffeina e altri stimolanti nelle 3–4 ore prima, e l'alcol."],
+        ["Pasto leggero","Mangia qualcosa di leggero 60–90 minuti prima: né a stomaco vuoto né appena mangiato."],
+        ["Acqua","Bevi durante la giornata, ma non troppo subito prima."],
+        ["Niente rasoio","Non raderti e niente cerette quel giorno: il sale sulla pelle appena rasata brucia."],
+        ["Niente creme","Evita creme, profumi e trucco pesante."],
+        ["Lenti a contatto","Meglio non metterle. Se le porti, porta custodia e liquido."]
+      ]},
+      {h:"Cosa portare e cosa indossare", items:[
+        ["Quasi niente","Asciugamani, tappi per le orecchie, bagnoschiuma, shampoo, balsamo, phon e tisane ci sono."],
+        ["Ciabatte e pettine","Le ciabatte se non vuoi camminare scalzo; il pettine non lo forniscono."],
+        ["In vasca","Si galleggia nudi (consigliato, sei da solo in stanza) o in costume. Niente cuffia."],
+        ["Telefono","Resta fuori: l'elettronica in vasca è vietata."]
+      ]}
+    ],
+    during: [
+      ["Trova la posizione","Braccia lungo i fianchi o sopra la testa: prova e tieni quella in cui il collo si rilassa.",1],
+      ["Mani lontane dal viso","Il sale negli occhi brucia parecchio. Se succede, nella vasca c'è una bottiglietta d'acqua apposta per sciacquarli."],
+      ["Movimenti lenti","Ogni spinta ti fa scivolare verso le pareti: dopo qualche minuto resti fermo al centro.",1],
+      ["La mente che vaga è normale","I primi minuti si pensa a tutto. Torna al respiro, senza forzare: non c'è un modo sbagliato di galleggiare.",1],
+      ["Sei tu a decidere","Luci, musica e coperchio li controlli tu. Puoi uscire quando vuoi."]
+    ],
+    after: [
+      "Sciacqua bene capelli e orecchie, il sale tende a restare.",
+      "La maggior parte delle persone esce rilassata e con la testa più leggera. Non tutti ci riescono subito: a volte servono un paio di float per imparare a staccare davvero.",
+      "Se puoi, non organizzare niente di impegnativo subito dopo: il bello è godersi quella calma.",
+    ],
+    afterGen: [false,false,true],
+    stop: [
+      ["Ferite aperte","Anche piccoli tagli: il sale brucia."],
+      ["Diarrea","Se l'hai avuta negli ultimi 14 giorni."],
+      ["Alcol o sostanze","Non si galleggia sotto effetto."],
+      ["Malattie infettive","Rimanda finché non sei guarito."],
+      ["Tinta, abbronzante, tatuaggio recenti","Vedi i tempi qui sopra."]
+    ],
+    faq: [
+      ["E se mi sento chiuso dentro?","Il coperchio si apre quando vuoi e la luce può restare accesa. Puoi anche iniziare con il coperchio aperto."],
+      ["Posso addormentarmi?","Sì, è sicuro: l'acqua è così salata che continui a galleggiare."],
+      ["Quanto tempo mi serve?","Circa un'ora e quaranta al centro: 15 minuti di arrivo, 60 in vasca, circa 25 per docce e cambio."],
+      ["Cos'è l'upgrade a 90 minuti?","Il pacchetto include l'upgrade gratuito a 90 minuti di float, se c'è disponibilità. Chiedilo quando prenoti."]
+    ]
+  },
+  ii: {
+    n: "II", motto: "Dum spiro, spero", rim: "DUM · SPIRO · SPERO",
+    tr: "Finché respiro, spero.",
+    exp: "Ossigeno iperbarico · 60 minuti",
+    why: "Un motto antichissimo, legato idealmente a Cicerone. Calza a una seduta che consiste proprio in questo: respirare, con calma, per un'ora.",
+    facts: [["Seduta","60 min"],["Pressione","1,5 ATA"],["Ossigeno","≈96%"],["Come stare a","≈5 m sott'acqua"]],
+    what: [
+      "HBOT sta per Hyperbaric Oxygen Therapy, ossigenoterapia iperbarica. Ti distendi in una camera morbida e trasparente, la London Oxygen Suite (quella nella foto del pacchetto), che viene portata a 1,5 atmosfere: la stessa pressione che sentiresti a circa 5 metri sott'acqua.",
+      "Dentro respiri ossigeno quasi puro, circa il 96%, invece dell'aria normale che ne contiene il 21%. Sotto pressione il sangue riesce a sciogliere più ossigeno del solito: è il principio dell'ossigenoterapia iperbarica, che negli ospedali si usa a pressioni più alte e per scopi medici.",
+      "Al Float Hub è un'esperienza di recupero e benessere, non un trattamento medico: lo precisa il centro stesso. Per sicurezza la camera non supera mai 1,5 atmosfere."
+    ],
+    steps: [
+      ["Arrivo","La prima volta arriva 15 minuti prima (le volte dopo bastano 5)."],
+      ["Ingresso","Entri nella camera vestito, con abiti comodi, e ti sistemi disteso."],
+      ["Pressurizzazione","La camera sale lentamente fino a 1,5 atmosfere. Come in aereo in fase di atterraggio, senti la pressione nelle orecchie: compensa e passa.",1],
+      ["L'immersione","Sessanta minuti di «dive» sotto pressione, respirando ossigeno. Puoi meditare, dormire, leggere o guardare qualcosa sul telefono, con le cuffie."],
+      ["Uscita","Alla fine la pressione torna lentamente normale e puoi uscire. Hai i comandi dentro la camera e puoi interrompere in qualsiasi momento."]
+    ],
+    before: [
+      {h:"Il giorno stesso", items:[
+        ["Raffreddore o sinusite?","Se hai il naso chiuso, raffreddore o le orecchie tappate, sposta la seduta: con il naso chiuso compensare diventa difficile e fastidioso.",1],
+        ["Condizioni mediche","Se hai una condizione medica specifica, il centro chiede di sentire prima il tuo medico."]
+      ]},
+      {h:"Cosa indossare", items:[
+        ["Vestiti comodi","Abiti morbidi e larghi: tuta o simili."],
+        ["Niente oggetti taglienti","Togli gioielli, cinture con fibbie appuntite, jeans con borchie: possono danneggiare la camera."]
+      ]},
+      {h:"Cosa portare", items:[
+        ["Intrattenimento","Telefono, tablet o un libro, se vuoi. Asciugamani e il resto li forniscono loro."],
+        ["Cuffie","Obbligatorie per ascoltare qualcosa: altoparlanti non ammessi."],
+        ["Contenuti scaricati","Il centro è in un seminterrato con poco Wi-Fi: scarica prima musica, podcast o una serie.",1]
+      ]}
+    ],
+    during: [
+      ["Compensa le orecchie","Deglutisci, sbadiglia o chiudi il naso e soffia piano, come in aereo. Fallo spesso durante la salita, prima che faccia male.",1],
+      ["Respira normalmente","Niente respiri profondi forzati: respira con calma, l'ossigeno fa il suo lavoro.",1],
+      ["Fai quello che ti rilassa","Meditare, dormire, leggere o guardare qualcosa: va tutto bene."],
+      ["Sei tu a decidere","Hai i comandi all'interno e puoi uscire quando vuoi."]
+    ],
+    after: [
+      "Il centro non dà indicazioni particolari per il dopo: esci e riprendi la giornata.",
+      "Per qualche minuto le orecchie possono sembrare un po' ovattate, come dopo un volo. Bevi un bicchiere d'acqua.",
+      "Chi la fa con regolarità di solito la fa a cicli di più sedute: se ti piace, sai che esiste."
+    ],
+    afterGen: [false,true,false],
+    stop: [
+      ["Naso chiuso, raffreddore, sinusite, otite","Compensare diventa difficile: meglio spostare.",1],
+      ["Condizioni mediche","Sentire prima il medico, come chiede il centro."]
+    ],
+    faq: [
+      ["Fa male?","No. L'unica sensazione è la pressione nelle orecchie durante la salita, come in aereo, e si risolve compensando."],
+      ["Posso usare il telefono?","Sì, telefono e tablet sono ammessi, purché con le cuffie."],
+      ["È come una camera iperbarica d'ospedale?","No. Negli ospedali si usano camere rigide a pressioni più alte per curare condizioni precise. Questa è una camera morbida a 1,5 atmosfere, pensata per il benessere."],
+      ["E se voglio uscire prima?","Puoi farlo in qualsiasi momento, i comandi sono dentro la camera."]
+    ],
+    note: "Sul sito del centro la pressione compare sia come 1,5 sia come 1,3–1,5 atmosfere; il pacchetto indica 1,5."
+  },
+  iii: {
+    n: "III", motto: "Post tenebras lux", rim: "POST · TENEBRAS · LUX",
+    tr: "Dopo le tenebre, la luce.",
+    exp: "Luce rossa · 20 minuti",
+    why: "Viene dal Libro di Giobbe nella Vulgata ed è il motto di Ginevra. A dicembre, quando le giornate sono più buie, ha un tocco natalizio in più.",
+    facts: [["Seduta","20 min"],["LED","≈26.000"],["Lunghezze d'onda","4"],["Potenza","≈80 mW/cm²"]],
+    what: [
+      "Ti distendi su un lettino, il FloatLightPBM, con circa 26.000 LED che ti avvolgono e lavorano su tutto il corpo. La luce arriva a impulsi su quattro lunghezze d'onda: 630 e 660 nanometri (rosso, visibile) e 830 e 940 nanometri (vicino infrarosso, invisibile all'occhio).",
+      "Si chiama fotobiomodulazione. La spiegazione più diffusa è che questa luce venga assorbita dai mitocondri, le «centrali energetiche» delle cellule: il rosso agisce più in superficie, l'infrarosso arriva più in profondità. Gli effetti, se ci sono, si accumulano con le sedute.",
+      "Non è un trattamento medico e non è eseguito da personale sanitario: lo precisa il centro. La sensazione è quella di una bella giornata calda."
+    ],
+    steps: [
+      ["Arrivo","La prima volta arriva 15 minuti prima."],
+      ["Stanza privata","Ti spogli in una stanza che si chiude a chiave. Si scopre la parte da trattare: per tutto il corpo, di solito si resta in intimo."],
+      ["Occhiali","La luce è molto intensa: servono occhialini protettivi. Li vendono alla reception a 5 £, oppure porti i tuoi."],
+      ["Sul lettino","Ti distendi e la luce lavora per 15–20 minuti. Per musica o audio servono le cuffie."],
+      ["Fine","Ti rivesti e vai. Niente doccia, niente tempi di recupero."]
+    ],
+    before: [
+      {h:"Il giorno stesso", items:[
+        ["Niente di speciale","Il trucco va bene, non servono creme particolari."],
+        ["Farmaci","Se prendi farmaci per aritmie, tranquillanti, sulfamidici, antidiabetici orali, antidepressivi o steroidi, il centro chiede di sentire prima il medico."]
+      ]},
+      {h:"Cosa portare", items:[
+        ["Occhialini","I tuoi, se li hai; altrimenti 5 £ alla reception."],
+        ["Cuffie","Se vuoi ascoltare qualcosa. Il Wi-Fi nel seminterrato è limitato: scarica prima."],
+        ["Da solo","Gli accompagnatori non possono entrare in sala."]
+      ]}
+    ],
+    during: [
+      ["Occhi protetti","Tieni sempre gli occhialini e gli occhi chiusi: non guardare i LED.",1],
+      ["Rilassati","Venti minuti passano in fretta: respira, ascolta qualcosa o lascia vagare la mente.",1],
+      ["Il calore è normale","È un caldo piacevole, come al sole in una giornata calda."]
+    ],
+    after: [
+      "Per la maggior parte delle persone la pelle non si arrossa. Se succede, passa in pochi minuti o al massimo in un giorno o due. Può esserci un leggero pizzicore.",
+      "Gli effetti sono cumulativi più che immediati: una seduta è un assaggio. Tra una seduta e l'altra il centro consiglia almeno 24 ore.",
+      "Tra i possibili effetti collaterali il centro cita irritabilità, mal di testa, infiammazione, rossori o eruzioni cutanee. Se noti qualcosa, diglielo."
+    ],
+    afterGen: [false,false,false],
+    stop: [
+      ["Farmaci della lista qui sopra","Sentire prima il medico."],
+      ["Qualsiasi condizione medica","Il centro chiede di chiedere un parere medico."]
+    ],
+    faq: [
+      ["Vedrò risultati subito?","Probabilmente no: secondo il centro gli effetti sono cumulativi."],
+      ["Ogni quanto si fa, di solito?","Il centro consiglia 20 minuti 3–5 volte a settimana per le prime 1–4 settimane, poi 2–3 volte a settimana, poi 1–2 per mantenere. Qui è una seduta da provare."],
+      ["Scotta?","No, è un caldo piacevole. La luce è forte, per questo servono gli occhialini."],
+      ["Serve la doccia dopo?","No, ti rivesti e vai."]
+    ]
+  }
+},
+en: {
+  i: {
+    n: "I", motto: "Fluctuat nec mergitur", rim: "FLUCTUAT · NEC · MERGITUR",
+    tr: "Tossed by the waves, but never sinks.",
+    exp: "Float · 60 minutes in the pod",
+    why: "It is the motto of the city of Paris, born from a ship that rides out the storm. The salt pod does something similar: you float without any effort, and for an hour nothing pulls you under.",
+    facts: [["In the pod","60 min"],["Epsom salt","≈575 kg"],["At the centre, in total","≈1 h 40"],["Upgrade","90 min*"]],
+    what: [
+      "A closed, private tank, the “pod”, big enough to lie stretched out comfortably. It holds water with about 575 kg of Epsom salt (magnesium sulphate) dissolved in it: so dense that your body floats on its own, face, chest and feet above the surface, without moving a muscle.",
+      "The idea is to take almost every stimulus away from the brain: no gravity to manage, no light, no noise. It is called sensory deprivation, or REST (Restricted Environmental Stimulation Therapy). The first tank of this kind was built by neuroscientist John C. Lilly in 1954.",
+      "Lights and music inside the pod are optional: you can keep them on at first and switch them off when you feel at ease. The lid opens whenever you like. The pod is emptied and refilled between guests."
+    ],
+    steps: [
+      ["Arrival","On your first visit arrive 15 minutes before your booking (5 minutes is enough after that). Before your first session you need to sign the waiver they send by email and text when you book."],
+      ["Walkthrough","The staff take you through the whole process."],
+      ["Shower","In your private room, shower to remove oils, perfume and dirt. Put in the earplugs (they provide them)."],
+      ["In the pod","Get in, lie back and let go. It takes a while to get used to it: focus on your breath. Falling asleep is safe, you keep floating."],
+      ["The end","Music in the pod tells you the hour is up. Get out slowly."],
+      ["Second shower and rest","Shower off all the salt, then stay in the relaxation room with a herbal tea. Allow about 25 minutes for changing and showers on top of the hour in the pod."]
+    ],
+    before: [
+      {h:"In the days before", items:[
+        ["Hair dye","No hair dye in the 14 days before."],
+        ["Tanning","No spray tan in the 48 hours before."],
+        ["Tattoos","If you got a new one, wait at least 30 days or until it is fully healed."]
+      ]},
+      {h:"On the day", items:[
+        ["No coffee, no alcohol","Avoid caffeine and other stimulants for 3–4 hours before, and alcohol."],
+        ["Light meal","Eat something light 60–90 minutes before: not on an empty stomach, not straight after eating."],
+        ["Water","Stay hydrated during the day, but don't drink too much right before."],
+        ["No razor","Don't shave or wax that day: salt on freshly shaved skin stings."],
+        ["No lotions","Avoid lotions, perfume and heavy make-up."],
+        ["Contact lenses","Better not to wear them. If you do, bring a case and solution."]
+      ]},
+      {h:"What to bring and wear", items:[
+        ["Almost nothing","Towels, earplugs, body wash, shampoo, conditioner, hair dryers and herbal tea are provided."],
+        ["Slippers and comb","Slippers if you don't want to walk barefoot; combs are not provided."],
+        ["In the pod","Float naked (recommended, you're alone in the room) or in swimwear. No swim cap."],
+        ["Phone","Leave it outside: electronics are not allowed in the pod."]
+      ]}
+    ],
+    during: [
+      ["Find your position","Arms by your sides or above your head: try both and keep the one where your neck relaxes.",1],
+      ["Hands away from your face","Salt in the eyes stings a lot. If it happens, there is a bottle of fresh water in the pod for rinsing."],
+      ["Move slowly","Every push sends you drifting to the walls: after a few minutes you settle in the middle.",1],
+      ["A wandering mind is normal","For the first minutes you think about everything. Come back to your breath without forcing it: there is no wrong way to float.",1],
+      ["You're in charge","You control the lights, the music and the lid. You can get out whenever you want."]
+    ],
+    after: [
+      "Rinse your hair and ears well, salt likes to stay.",
+      "Most people come out relaxed and clear-headed. Not everyone gets there at once: sometimes it takes a couple of floats to learn to switch off completely.",
+      "If you can, don't plan anything demanding right after: the point is to enjoy the calm."
+    ],
+    afterGen: [false,false,true],
+    stop: [
+      ["Open wounds","Even small cuts: the salt stings."],
+      ["Diarrhoea","If you had it in the last 14 days."],
+      ["Alcohol or drugs","No floating under the influence."],
+      ["Infectious illness","Wait until you've recovered."],
+      ["Recent dye, tan or tattoo","See the timings above."]
+    ],
+    faq: [
+      ["What if I feel shut in?","The lid opens whenever you want and the light can stay on. You can also start with the lid open."],
+      ["Can I fall asleep?","Yes, it's safe: the water is so salty you keep floating."],
+      ["How much time do I need?","About an hour and forty minutes at the centre: 15 minutes for arrival, 60 in the pod, about 25 for showers and changing."],
+      ["What is the 90-minute upgrade?","The pack includes a free upgrade to a 90-minute float, subject to availability. Ask when you book."]
+    ]
+  },
+  ii: {
+    n: "II", motto: "Dum spiro, spero", rim: "DUM · SPIRO · SPERO",
+    tr: "While I breathe, I hope.",
+    exp: "Hyperbaric oxygen · 60 minutes",
+    why: "An ancient motto, linked in spirit to Cicero. It fits a session that is exactly that: breathing, calmly, for an hour.",
+    facts: [["Session","60 min"],["Pressure","1.5 ATA"],["Oxygen","≈96%"],["Like being","≈5 m underwater"]],
+    what: [
+      "HBOT stands for Hyperbaric Oxygen Therapy. You lie down in a soft, transparent chamber, the London Oxygen Suite (the one in the pack's photo), which is brought to 1.5 atmospheres: the same pressure you would feel about 5 metres underwater.",
+      "Inside you breathe almost pure oxygen, about 96%, instead of normal air, which has 21%. Under pressure the blood can dissolve more oxygen than usual: that is the principle of hyperbaric oxygen therapy, which hospitals use at higher pressures and for medical purposes.",
+      "At Float Hub it is a recovery and wellness experience, not a medical treatment: the centre says so itself. For safety the chamber never goes above 1.5 atmospheres."
+    ],
+    steps: [
+      ["Arrival","On your first visit arrive 15 minutes early (5 minutes is enough after that)."],
+      ["Getting in","You enter the chamber dressed, in comfortable clothes, and settle lying down."],
+      ["Pressurising","The chamber slowly rises to 1.5 atmospheres. Like a plane coming in to land, you feel the pressure in your ears: equalise and it passes.",1],
+      ["The dive","Sixty minutes of “dive” under pressure, breathing oxygen. You can meditate, sleep, read or watch something on your phone, with headphones."],
+      ["Getting out","At the end the pressure slowly returns to normal and you can get out. The controls are inside the chamber and you can stop at any moment."]
+    ],
+    before: [
+      {h:"On the day", items:[
+        ["Cold or sinusitis?","If your nose is blocked, you have a cold or your ears feel plugged, move the session: with a blocked nose equalising becomes hard and uncomfortable.",1],
+        ["Medical conditions","If you have a specific medical condition, the centre asks you to check with your doctor first."]
+      ]},
+      {h:"What to wear", items:[
+        ["Comfortable clothes","Soft, loose clothing: a tracksuit or similar."],
+        ["Nothing sharp","Take off jewellery, belts with sharp buckles, studded denim: they can damage the chamber."]
+      ]},
+      {h:"What to bring", items:[
+        ["Something to do","Phone, tablet or a book, if you like. Towels and the rest are provided."],
+        ["Headphones","Required to listen to anything: no external speakers."],
+        ["Downloaded content","The centre is in a basement with little Wi-Fi: download music, podcasts or a series beforehand.",1]
+      ]}
+    ],
+    during: [
+      ["Equalise your ears","Swallow, yawn, or pinch your nose and blow gently, as on a plane. Do it often while the pressure rises, before it hurts.",1],
+      ["Breathe normally","No forced deep breaths: breathe calmly, the oxygen does its job.",1],
+      ["Do what relaxes you","Meditate, sleep, read or watch something: all fine."],
+      ["You're in charge","The controls are inside and you can get out whenever you want."]
+    ],
+    after: [
+      "The centre gives no particular instructions for afterwards: get out and carry on with your day.",
+      "For a few minutes your ears may feel a little muffled, as after a flight. Drink a glass of water.",
+      "People who do it regularly usually do it in courses of several sessions: if you like it, now you know."
+    ],
+    afterGen: [false,true,false],
+    stop: [
+      ["Blocked nose, cold, sinusitis, ear infection","Equalising becomes hard: better to reschedule.",1],
+      ["Medical conditions","Check with your doctor first, as the centre asks."]
+    ],
+    faq: [
+      ["Does it hurt?","No. The only sensation is the pressure in your ears while it rises, as on a plane, and equalising sorts it."],
+      ["Can I use my phone?","Yes, phones and tablets are allowed, as long as you use headphones."],
+      ["Is it like a hospital hyperbaric chamber?","No. Hospitals use rigid chambers at higher pressures to treat specific conditions. This is a soft chamber at 1.5 atmospheres, designed for wellness."],
+      ["What if I want to get out early?","You can at any moment, the controls are inside the chamber."]
+    ],
+    note: "On the centre's website the pressure appears both as 1.5 and as 1.3–1.5 atmospheres; the pack says 1.5."
+  },
+  iii: {
+    n: "III", motto: "Post tenebras lux", rim: "POST · TENEBRAS · LUX",
+    tr: "After darkness, light.",
+    exp: "Red light · 20 minutes",
+    why: "It comes from the Book of Job in the Vulgate and is the motto of Geneva. In December, when the days are darkest, it has an extra Christmas touch.",
+    facts: [["Session","20 min"],["LEDs","≈26,000"],["Wavelengths","4"],["Power","≈80 mW/cm²"]],
+    what: [
+      "You lie on a bed, the FloatLightPBM, with about 26,000 LEDs that surround you and work on your whole body. The light comes in pulses at four wavelengths: 630 and 660 nanometres (red, visible) and 830 and 940 nanometres (near infrared, invisible to the eye).",
+      "It is called photobiomodulation. The most common explanation is that this light is absorbed by the mitochondria, the “power stations” of the cells: red works closer to the surface, infrared reaches deeper. Any effects build up over sessions.",
+      "It is not a medical treatment and is not carried out by healthcare staff: the centre makes that clear. It feels like a pleasantly warm day."
+    ],
+    steps: [
+      ["Arrival","On your first visit arrive 15 minutes early."],
+      ["Private room","You undress in a room that locks. You uncover the area to be treated: for the whole body, most people keep their underwear on."],
+      ["Goggles","The light is very bright: you need protective goggles. They sell them at reception for £5, or bring your own."],
+      ["On the bed","Lie down and the light works for 15–20 minutes. You need headphones for music or audio."],
+      ["The end","Get dressed and go. No shower, no recovery time."]
+    ],
+    before: [
+      {h:"On the day", items:[
+        ["Nothing special","Make-up is fine, no special lotions needed."],
+        ["Medication","If you take medication for heart irregularities, tranquillisers, sulfa drugs, oral antidiabetics, antidepressants or steroids, the centre asks you to check with your doctor first."]
+      ]},
+      {h:"What to bring", items:[
+        ["Goggles","Your own, if you have them; otherwise £5 at reception."],
+        ["Headphones","If you want to listen to something. The basement Wi-Fi is limited: download beforehand."],
+        ["Come alone","Companions can't come into the room."]
+      ]}
+    ],
+    during: [
+      ["Protect your eyes","Keep the goggles on and your eyes closed: don't look at the LEDs.",1],
+      ["Relax","Twenty minutes go by fast: breathe, listen to something or let your mind wander.",1],
+      ["The warmth is normal","A pleasant warmth, like sun on a hot day."]
+    ],
+    after: [
+      "For most people the skin doesn't go red. If it does, it fades within minutes or at most a day or two. There may be a slight tingling.",
+      "The effects are cumulative rather than immediate: one session is a taste. The centre recommends at least 24 hours between sessions.",
+      "Among possible side effects the centre lists irritability, headaches, inflammation, redness or rashes. If you notice anything, tell them."
+    ],
+    afterGen: [false,false,false],
+    stop: [
+      ["Medication on the list above","Check with your doctor first."],
+      ["Any medical condition","The centre asks you to seek medical advice."]
+    ],
+    faq: [
+      ["Will I see results straight away?","Probably not: according to the centre the effects are cumulative."],
+      ["How often is it usually done?","The centre suggests 20 minutes 3–5 times a week for the first 1–4 weeks, then 2–3 times a week, then 1–2 to maintain. Here it's one session to try."],
+      ["Does it burn?","No, it's a pleasant warmth. The light is strong, which is why you need goggles."],
+      ["Do I need a shower afterwards?","No, get dressed and go."]
+    ]
+  }
+},
+es: {
+  i: {
+    n: "I", motto: "Fluctuat nec mergitur", rim: "FLUCTUAT · NEC · MERGITUR",
+    tr: "Lo baten las olas, pero no se hunde.",
+    exp: "Flotación · 60 minutos en la cápsula",
+    why: "Es el lema de la ciudad de París, nacido de un barco que resiste la tormenta. En la cápsula de sal pasa algo parecido: flotas sin ningún esfuerzo, y durante una hora nada te hunde.",
+    facts: [["En la cápsula","60 min"],["Sal de Epsom","≈575 kg"],["En el centro, en total","≈1 h 40"],["Mejora","90 min*"]],
+    what: [
+      "Una cápsula cerrada y privada, el «pod», lo bastante grande para estar tumbado cómodamente. Dentro hay agua con unos 575 kg de sal de Epsom (sulfato de magnesio) disuelta: es tan densa que el cuerpo flota solo, con la cara, el pecho y los pies fuera del agua, sin mover un músculo.",
+      "La idea es quitarle al cerebro casi todos los estímulos: ni gravedad que gestionar, ni luz, ni ruido. Se llama privación sensorial (en inglés también REST, Restricted Environmental Stimulation Therapy). El primer tanque de este tipo lo construyó el neurocientífico John C. Lilly en 1954.",
+      "Las luces y la música dentro de la cápsula son opcionales: puedes dejarlas encendidas al principio y apagarlas cuando te sientas a gusto. La tapa se abre cuando quieras. Entre un cliente y otro la cápsula se vacía y se vuelve a llenar."
+    ],
+    steps: [
+      ["Llegada","La primera vez llega 15 minutos antes de la hora reservada (las siguientes bastan 5). Antes de la primera sesión tienes que firmar el formulario de exención que te envían por correo y SMS al reservar."],
+      ["Explicación","El personal te acompaña y te explica todo el proceso."],
+      ["Ducha","En tu sala privada te duchas para quitar aceites, perfume y suciedad. Ponte los tapones para los oídos (te los dan ellos)."],
+      ["En la cápsula","Entras, te tumbas y te dejas llevar. Al principio cuesta un poco acostumbrarse: céntrate en la respiración. Dormirse es seguro, sigues flotando."],
+      ["Final","La música de la cápsula te avisa de que la hora ha terminado. Sal con calma."],
+      ["Segunda ducha y relax","Ducha para quitar toda la sal y después puedes quedarte en la sala de relajación con una infusión. Para cambiarte y ducharte cuenta unos 25 minutos además de la hora en la cápsula."]
+    ],
+    before: [
+      {h:"Los días antes", items:[
+        ["Tinte de pelo","Nada de tinte en los 14 días anteriores."],
+        ["Autobronceador","Nada de bronceado en spray en las 48 horas anteriores."],
+        ["Tatuajes","Si te has hecho uno nuevo, espera al menos 30 días o a que esté totalmente curado."]
+      ]},
+      {h:"El mismo día", items:[
+        ["Ni café ni alcohol","Evita la cafeína y otros estimulantes en las 3–4 horas anteriores, y el alcohol."],
+        ["Comida ligera","Come algo ligero 60–90 minutos antes: ni en ayunas ni recién comido."],
+        ["Agua","Bebe durante el día, pero no demasiado justo antes."],
+        ["Nada de cuchilla","No te afeites ni te depiles ese día: la sal en la piel recién afeitada escuece."],
+        ["Nada de cremas","Evita cremas, perfume y maquillaje fuerte."],
+        ["Lentillas","Mejor no llevarlas. Si las llevas, trae estuche y líquido."]
+      ]},
+      {h:"Qué llevar y qué ponerte", items:[
+        ["Casi nada","Toallas, tapones, gel, champú, acondicionador, secador e infusiones están incluidos."],
+        ["Chanclas y peine","Chanclas si no quieres ir descalzo; el peine no lo dan."],
+        ["En la cápsula","Se flota desnudo (recomendado, estás solo en la sala) o en bañador. Sin gorro."],
+        ["Móvil","Se queda fuera: los aparatos electrónicos están prohibidos en la cápsula."]
+      ]}
+    ],
+    during: [
+      ["Encuentra tu postura","Brazos a los lados o por encima de la cabeza: prueba y quédate con la que relaja el cuello.",1],
+      ["Manos lejos de la cara","La sal en los ojos escuece mucho. Si pasa, dentro hay una botella de agua para enjuagarlos."],
+      ["Movimientos lentos","Cada impulso te lleva hacia las paredes: tras unos minutos te quedas quieto en el centro.",1],
+      ["Que la mente divague es normal","Los primeros minutos piensas en todo. Vuelve a la respiración sin forzar: no hay una forma equivocada de flotar.",1],
+      ["Tú decides","Luces, música y tapa los controlas tú. Puedes salir cuando quieras."]
+    ],
+    after: [
+      "Aclárate bien el pelo y los oídos, la sal tiende a quedarse.",
+      "La mayoría sale relajada y con la cabeza más despejada. No todo el mundo lo consigue a la primera: a veces hacen falta un par de sesiones para aprender a desconectar del todo.",
+      "Si puedes, no planees nada exigente justo después: lo bonito es disfrutar de esa calma."
+    ],
+    afterGen: [false,false,true],
+    stop: [
+      ["Heridas abiertas","Incluso cortes pequeños: la sal escuece."],
+      ["Diarrea","Si la has tenido en los últimos 14 días."],
+      ["Alcohol o drogas","No se flota bajo sus efectos."],
+      ["Enfermedades infecciosas","Espera a estar curado."],
+      ["Tinte, bronceado o tatuaje recientes","Mira los plazos de arriba."]
+    ],
+    faq: [
+      ["¿Y si me agobio dentro?","La tapa se abre cuando quieras y la luz puede quedarse encendida. También puedes empezar con la tapa abierta."],
+      ["¿Me puedo dormir?","Sí, es seguro: el agua es tan salada que sigues flotando."],
+      ["¿Cuánto tiempo necesito?","Una hora y cuarenta minutos en el centro: 15 de llegada, 60 en la cápsula y unos 25 para duchas y cambio."],
+      ["¿Qué es la mejora a 90 minutos?","El paquete incluye una mejora gratuita a 90 minutos de flotación, según disponibilidad. Pídela al reservar."]
+    ]
+  },
+  ii: {
+    n: "II", motto: "Dum spiro, spero", rim: "DUM · SPIRO · SPERO",
+    tr: "Mientras respiro, tengo esperanza.",
+    exp: "Oxígeno hiperbárico · 60 minutos",
+    why: "Un lema antiquísimo, ligado idealmente a Cicerón. Encaja con una sesión que consiste justamente en eso: respirar, con calma, durante una hora.",
+    facts: [["Sesión","60 min"],["Presión","1,5 ATA"],["Oxígeno","≈96%"],["Como estar a","≈5 m bajo el agua"]],
+    what: [
+      "HBOT significa Hyperbaric Oxygen Therapy, oxigenoterapia hiperbárica. Te tumbas en una cámara blanda y transparente, la London Oxygen Suite (la de la foto del paquete), que se lleva a 1,5 atmósferas: la misma presión que sentirías a unos 5 metros bajo el agua.",
+      "Dentro respiras oxígeno casi puro, alrededor del 96%, en lugar del aire normal, que tiene un 21%. Bajo presión la sangre puede disolver más oxígeno de lo habitual: es el principio de la oxigenoterapia hiperbárica, que en los hospitales se usa a presiones más altas y con fines médicos.",
+      "En Float Hub es una experiencia de recuperación y bienestar, no un tratamiento médico: lo aclara el propio centro. Por seguridad la cámara nunca supera las 1,5 atmósferas."
+    ],
+    steps: [
+      ["Llegada","La primera vez llega 15 minutos antes (las siguientes bastan 5)."],
+      ["Entrada","Entras en la cámara vestido, con ropa cómoda, y te acomodas tumbado."],
+      ["Presurización","La cámara sube despacio hasta 1,5 atmósferas. Como en un avión al aterrizar, notas la presión en los oídos: compensa y se pasa.",1],
+      ["La inmersión","Sesenta minutos de «dive» bajo presión, respirando oxígeno. Puedes meditar, dormir, leer o ver algo en el móvil, con auriculares."],
+      ["Salida","Al final la presión vuelve despacio a la normalidad y puedes salir. Los mandos están dentro de la cámara y puedes parar en cualquier momento."]
+    ],
+    before: [
+      {h:"El mismo día", items:[
+        ["¿Resfriado o sinusitis?","Si tienes la nariz tapada, un resfriado o los oídos taponados, cambia la sesión: con la nariz tapada compensar se vuelve difícil y molesto.",1],
+        ["Problemas de salud","Si tienes una condición médica concreta, el centro pide consultar antes con tu médico."]
+      ]},
+      {h:"Qué ponerte", items:[
+        ["Ropa cómoda","Ropa suave y holgada: un chándal o similar."],
+        ["Nada afilado","Quítate joyas, cinturones con hebillas puntiagudas, vaqueros con tachuelas: pueden dañar la cámara."]
+      ]},
+      {h:"Qué llevar", items:[
+        ["Entretenimiento","Móvil, tableta o un libro, si quieres. Toallas y lo demás te lo dan ellos."],
+        ["Auriculares","Obligatorios para escuchar algo: no se permiten altavoces."],
+        ["Contenido descargado","El centro está en un sótano con poco Wi-Fi: descarga antes música, pódcast o una serie.",1]
+      ]}
+    ],
+    during: [
+      ["Compensa los oídos","Traga, bosteza o tápate la nariz y sopla suave, como en el avión. Hazlo a menudo mientras sube la presión, antes de que duela.",1],
+      ["Respira con normalidad","Nada de respiraciones profundas forzadas: respira tranquilo, el oxígeno hace su trabajo.",1],
+      ["Haz lo que te relaje","Meditar, dormir, leer o ver algo: todo vale."],
+      ["Tú decides","Tienes los mandos dentro y puedes salir cuando quieras."]
+    ],
+    after: [
+      "El centro no da indicaciones especiales para después: sales y sigues con tu día.",
+      "Durante unos minutos puedes notar los oídos un poco tapados, como después de un vuelo. Bebe un vaso de agua.",
+      "Quien lo hace con regularidad suele hacerlo en ciclos de varias sesiones: si te gusta, ya lo sabes."
+    ],
+    afterGen: [false,true,false],
+    stop: [
+      ["Nariz tapada, resfriado, sinusitis, otitis","Compensar se vuelve difícil: mejor cambiar la cita.",1],
+      ["Problemas de salud","Consulta antes con tu médico, como pide el centro."]
+    ],
+    faq: [
+      ["¿Duele?","No. La única sensación es la presión en los oídos mientras sube, como en el avión, y se resuelve compensando."],
+      ["¿Puedo usar el móvil?","Sí, se permiten móvil y tableta, siempre con auriculares."],
+      ["¿Es como una cámara hiperbárica de hospital?","No. En los hospitales se usan cámaras rígidas a presiones más altas para tratar problemas concretos. Esta es una cámara blanda a 1,5 atmósferas, pensada para el bienestar."],
+      ["¿Y si quiero salir antes?","Puedes hacerlo en cualquier momento, los mandos están dentro de la cámara."]
+    ],
+    note: "En la web del centro la presión aparece como 1,5 y también como 1,3–1,5 atmósferas; el paquete indica 1,5."
+  },
+  iii: {
+    n: "III", motto: "Post tenebras lux", rim: "POST · TENEBRAS · LUX",
+    tr: "Después de las tinieblas, la luz.",
+    exp: "Luz roja · 20 minutos",
+    why: "Viene del Libro de Job en la Vulgata y es el lema de Ginebra. En diciembre, cuando los días son más oscuros, tiene un toque navideño extra.",
+    facts: [["Sesión","20 min"],["LED","≈26.000"],["Longitudes de onda","4"],["Potencia","≈80 mW/cm²"]],
+    what: [
+      "Te tumbas en una camilla, la FloatLightPBM, con unos 26.000 LED que te rodean y trabajan sobre todo el cuerpo. La luz llega en pulsos en cuatro longitudes de onda: 630 y 660 nanómetros (rojo, visible) y 830 y 940 nanómetros (infrarrojo cercano, invisible para el ojo).",
+      "Se llama fotobiomodulación. La explicación más extendida es que esta luz la absorben las mitocondrias, las «centrales energéticas» de las células: el rojo actúa más en superficie, el infrarrojo llega más profundo. Los efectos, si los hay, se acumulan con las sesiones.",
+      "No es un tratamiento médico ni lo realiza personal sanitario: lo aclara el centro. Se siente como un día agradablemente caluroso."
+    ],
+    steps: [
+      ["Llegada","La primera vez llega 15 minutos antes."],
+      ["Sala privada","Te desvistes en una sala que se cierra con llave. Se descubre la zona a tratar: para todo el cuerpo, lo habitual es quedarse en ropa interior."],
+      ["Gafas","La luz es muy intensa: necesitas gafas protectoras. Las venden en recepción por 5 £, o trae las tuyas."],
+      ["En la camilla","Te tumbas y la luz trabaja durante 15–20 minutos. Para música o audio necesitas auriculares."],
+      ["Final","Te vistes y te vas. Sin ducha, sin tiempo de recuperación."]
+    ],
+    before: [
+      {h:"El mismo día", items:[
+        ["Nada especial","El maquillaje no es problema, no hacen falta cremas especiales."],
+        ["Medicamentos","Si tomas medicación para arritmias, tranquilizantes, sulfamidas, antidiabéticos orales, antidepresivos o esteroides, el centro pide consultar antes con tu médico."]
+      ]},
+      {h:"Qué llevar", items:[
+        ["Gafas","Las tuyas, si las tienes; si no, 5 £ en recepción."],
+        ["Auriculares","Si quieres escuchar algo. El Wi-Fi del sótano es limitado: descarga antes."],
+        ["Solo","Los acompañantes no pueden entrar en la sala."]
+      ]}
+    ],
+    during: [
+      ["Ojos protegidos","Lleva siempre las gafas y los ojos cerrados: no mires los LED.",1],
+      ["Relájate","Veinte minutos pasan rápido: respira, escucha algo o deja vagar la mente.",1],
+      ["El calor es normal","Es un calor agradable, como el sol en un día caluroso."]
+    ],
+    after: [
+      "A la mayoría de la gente la piel no se le enrojece. Si pasa, desaparece en minutos o como mucho en uno o dos días. Puede haber un ligero hormigueo.",
+      "Los efectos son acumulativos más que inmediatos: una sesión es una prueba. El centro recomienda al menos 24 horas entre sesiones.",
+      "Entre los posibles efectos secundarios el centro cita irritabilidad, dolor de cabeza, inflamación, enrojecimiento o erupciones. Si notas algo, díselo."
+    ],
+    afterGen: [false,false,false],
+    stop: [
+      ["Medicamentos de la lista de arriba","Consulta antes con tu médico."],
+      ["Cualquier problema de salud","El centro pide pedir consejo médico."]
+    ],
+    faq: [
+      ["¿Veré resultados enseguida?","Probablemente no: según el centro los efectos son acumulativos."],
+      ["¿Con qué frecuencia se suele hacer?","El centro sugiere 20 minutos 3–5 veces por semana durante las primeras 1–4 semanas, luego 2–3 veces por semana y después 1–2 para mantener. Aquí es una sesión para probar."],
+      ["¿Quema?","No, es un calor agradable. La luz es fuerte, por eso se necesitan gafas."],
+      ["¿Hace falta ducharse después?","No, te vistes y te vas."]
+    ]
+  }
+}
+
+};
+let LANG = "it", C = L.it;
+const ORDER = ["i","ii","iii"];
+const PAL = {
+  i:  {m1:"#cfe0e8", m2:"#3d5a6a", m3:"#0c1b24", g:"#7fe9ff"},
+  ii: {m1:"#f1f5f8", m2:"#7a8995", m3:"#18212a", g:"#d8eeff"},
+  iii:{m1:"#f3b98f", m2:"#7c2d1a", m3:"#1d0705", g:"#ff6a3d"}
+};
+const P = (r,a) => [(200+r*Math.cos(a)).toFixed(1), (200+r*Math.sin(a)).toFixed(1)];
+const D = Math.PI/180;
+const SEED = {i:11, ii:29, iii:47};
+
+function tri(r, down){
+  const as = down ? [90,210,330] : [-90,30,150];
+  return "M" + as.map(a=>P(r,a*D).join(" ")).join(" L") + " Z";
+}
+function wave(x0, x1, y, n, amp){
+  const w = (x1-x0)/n;
+  let d = `M${x0} ${y}`;
+  for (let j=0;j<n;j++) d += ` q${w/2} ${j%2?amp:-amp} ${w} 0`;
+  return d;
+}
+
+function coin(k, small){
+  const c = C[k], p = PAL[k], id = "c"+k+(small===true?"s":small||"");
+  const reeds = Array.from({length:144},(_,j)=>{const a=j/144*2*Math.PI,[x1,y1]=P(189,a),[x2,y2]=P(198,a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}).join("");
+  const ticks = Array.from({length:120},(_,j)=>{const a=j/120*2*Math.PI,l=j%10===0?10:j%5===0?7:4,[x1,y1]=P(184-l,a),[x2,y2]=P(184,a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}).join("");
+  let s = SEED[k];
+  const rnd = () => (s = s*16807 % 2147483647) / 2147483647;
+  const stars = Array.from({length:8},()=>{const a=rnd()*2*Math.PI,r=60+rnd()*52;return P(r,a)});
+  const constel = `<polyline points="${stars.slice(0,5).map(q=>q.join(",")).join(" ")}" fill="none" stroke="var(--m1)" stroke-width="1" opacity=".22"/>` +
+    stars.map((q,j)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${j%3?1.6:2.6}" fill="var(--g)" opacity=".8"/>`).join("");
+  const G = {
+    i: `<path d="${tri(92,true)}"/>
+        <path d="${wave(140,260,182,6,7)}"/><path d="${wave(152,248,205,4,7)}"/><path d="${wave(166,234,228,2,7)}"/>
+        <path d="M212 104 a17 17 0 1 0 0 30 a13 13 0 1 1 0 -30 z" fill="var(--g)" stroke="none"/>`,
+    ii: `<path d="${tri(92,false)}"/><line x1="128" y1="204" x2="272" y2="204"/>
+        <circle cx="200" cy="176" r="11"/><circle cx="191" cy="151" r="6"/><circle cx="207" cy="134" r="3.5"/>
+        <circle cx="178" cy="228" r="6"/><circle cx="220" cy="224" r="8.5"/>`,
+    iii: `<path d="${tri(92,false)}"/><line x1="134" y1="236" x2="266" y2="236"/>
+        <path d="M178 236 a22 22 0 0 1 44 0" fill="var(--g)" stroke="none"/>
+        ${Array.from({length:7},(_,j)=>{const a=(200+j*23.3)*D,[x1,y1]=P(30,a),[x2,y2]=P(44,a);return `<line x1="${(+x1).toFixed(1)}" y1="${(+y1+36).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2+36).toFixed(1)}"/>`}).join("")}`
+  }[k];
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="${T().coin} ${c.n}: ${c.motto}" style="--m1:${p.m1};--m2:${p.m2};--m3:${p.m3};--g:${p.g}">
+  <defs>
+    <radialGradient id="${id}f" cx="34%" cy="28%" r="85%"><stop offset="0" stop-color="var(--m2)"/><stop offset=".6" stop-color="var(--m3)"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".5" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+    <radialGradient id="${id}h"><stop offset="0" stop-color="var(--g)" stop-opacity=".42"/><stop offset="1" stop-color="var(--g)" stop-opacity="0"/></radialGradient>
+    <filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <path id="${id}t" d="M 92.8 290 A 140 140 0 1 1 307.2 290"/>
+  </defs>
+  <circle cx="200" cy="200" r="199" fill="url(#${id}e)"/>
+  <g stroke="var(--m3)" stroke-width="1.6" opacity=".55">${reeds}</g>
+  <circle cx="200" cy="200" r="188" fill="url(#${id}f)"/>
+  <circle cx="200" cy="200" r="187" fill="none" stroke="var(--m1)" stroke-width="1" opacity=".35"/>
+  <g stroke="var(--m1)" stroke-width="1.2" opacity=".45">${ticks}</g>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="var(--m1)" stroke-width="1.4" opacity=".5"/>
+  <circle cx="200" cy="200" r="124" fill="none" stroke="var(--m1)" stroke-width="1.4" opacity=".5"/>
+  <circle cx="200" cy="200" r="120" fill="none" stroke="var(--m1)" stroke-width=".8" opacity=".3" stroke-dasharray="2 5"/>
+  <circle class="halo" cx="200" cy="200" r="122" fill="url(#${id}h)"/>
+  <g fill="none" stroke="var(--m1)" stroke-width="1" opacity=".14"><path d="${tri(118,false)}"/><path d="${tri(118,true)}"/></g>
+  ${constel}
+  <text font-size="26" fill="#000" opacity=".55" transform="translate(1.4 1.8)"><textPath href="#${id}t" startOffset="50%" text-anchor="middle" textLength="600" lengthAdjust="spacing">${c.rim}</textPath></text>
+  <text font-size="26" fill="var(--m1)"><textPath href="#${id}t" startOffset="50%" text-anchor="middle" textLength="600" lengthAdjust="spacing">${c.rim}</textPath></text>
+  <g fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}b)">${G}</g>
+  <circle cx="200" cy="348" r="25" fill="var(--m3)" stroke="var(--m1)" stroke-width="1.4" opacity=".9"/>
+  <text x="200" y="355" font-size="19" text-anchor="middle" fill="var(--g)">${c.n}</text>
+</svg>`;
+}
+
+function mini(k){
+  const p = PAL[k];
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${p.m3}" stroke="${p.m1}" stroke-width="1.5"/><text x="20" y="25" font-size="13" text-anchor="middle" fill="${p.g}">${C[k].n}</text></svg>`;
+}
+
+const U = {
+  it: {name:"Italiano", gen:"consiglio generale", coin:"Moneta", secNav:"Sezioni", others:"Le altre monete", lang:"Lingua",
+    secs:[["cosa","Cos'è"],["giorno","Come si svolge"],["prima","Prima di andare"],["durante","Durante"],["dopo","Dopo"],["rimandare","Quando rimandare"],["domande","Domande"],["dove","Dove e prenotazione"]],
+    homeT:"Tre monete, tre esperienze", homeS:"Ogni moneta porta un motto latino. Inquadra il codice sul retro, oppure scegline una qui sotto.", title:"Tre monete",
+    book:["Il 25 dicembre ti arriva per mail il codice del pacchetto, con il link per prenotare. Ogni esperienza si prenota a parte, quando vuoi. Si può spostare o cancellare fino a 24 ore prima.","Prima della prima visita firma il modulo di liberatoria che ti mandano per mail e SMS dopo la prenotazione, e arriva 15 minuti in anticipo."],
+    foot:"Informazioni prese dalle pagine di Float Hub a dicembre 2026. Dove trovi «consiglio generale» è un'indicazione comune per questo tipo di esperienza, non del centro."},
+  en: {name:"English", gen:"general tip", coin:"Coin", secNav:"Sections", others:"The other coins", lang:"Language",
+    secs:[["cosa","What it is"],["giorno","How it goes"],["prima","Before you go"],["durante","During"],["dopo","After"],["rimandare","When to postpone"],["domande","Questions"],["dove","Where and booking"]],
+    homeT:"Three coins, three experiences", homeS:"Each coin carries a Latin motto. Scan the code on the back, or pick one below.", title:"Three coins",
+    book:["On 25 December you'll get an email with the pack's code and the link to book. Each experience is booked separately, whenever you like. You can move or cancel up to 24 hours before.","Before your first visit, sign the waiver they send by email and text after booking, and arrive 15 minutes early."],
+    foot:"Information taken from Float Hub's pages in December 2026. Where you see “general tip”, it is common advice for this kind of experience, not from the centre."},
+  es: {name:"Español", gen:"consejo general", coin:"Moneda", secNav:"Secciones", others:"Las otras monedas", lang:"Idioma",
+    secs:[["cosa","Qué es"],["giorno","Cómo funciona"],["prima","Antes de ir"],["durante","Durante"],["dopo","Después"],["rimandare","Cuándo aplazar"],["domande","Preguntas"],["dove","Dónde y reservas"]],
+    homeT:"Tres monedas, tres experiencias", homeS:"Cada moneda lleva un lema latino. Escanea el código del reverso o elige una aquí abajo.", title:"Tres monedas",
+    book:["El 25 de diciembre te llegará un correo con el código del paquete y el enlace para reservar. Cada experiencia se reserva por separado, cuando quieras. Se puede cambiar o cancelar hasta 24 horas antes.","Antes de la primera visita firma el formulario de exención que te envían por correo y SMS tras reservar, y llega 15 minutos antes."],
+    foot:"Información tomada de las páginas de Float Hub en diciembre de 2026. Donde veas «consejo general» es una indicación habitual para este tipo de experiencia, no del centro."}
+};
+const LANGS = ["it","en","es"];
+function pickLang(){
+  try { const s = localStorage.getItem("monete-lang"); if (LANGS.includes(s)) return s; } catch(e) {}
+  return "it";
+}
+LANG = pickLang(); C = L[LANG];
+const T = () => U[LANG];
+const gen = () => `<span class="gen">${T().gen}</span>`;
+const li = ([t,x,g]) => `<li><b class="t">${t}${g?gen():""}</b>${x}</li>`;
+
+function langbar(){
+  const cur = location.hash.slice(1).toLowerCase();
+  return `<div class="langbar"><div class="wrap">
+    <nav class="coins" aria-label="${T().others}">${ORDER.map(k=>`<a href="#${k}" title="${C[k].motto}"${k===cur?' aria-current="page"':""}>${coin(k,"n")}</a>`).join("")}</nav>
+    <div class="langs" role="group" aria-label="${T().lang}">${LANGS.map(l=>`<button type="button" data-lang="${l}" aria-pressed="${l===LANG}" title="${U[l].name}">${l.toUpperCase()}</button>`).join("")}</div>
+  </div></div>`;
+}
+
+function page(k){
+  const c = C[k], S = Object.fromEntries(T().secs);
+  const sec = (id, body, alt) => `<section class="band${alt?" alt":""}" id="s-${id}"><div class="read"><h2>${S[id]}</h2>${body}</div></section>`;
+  return `${langbar()}
+  <section class="band"><div class="wrap hero">
+    <div class="coin">${coin(k)}</div>
+    <div>
+      <span class="exp">${c.exp}</span>
+      <h1 lang="la">${c.motto}</h1>
+      <p class="tr">${c.tr}</p>
+      <p>${c.why}</p>
+      <div class="facts">${c.facts.map(([a,b])=>`<div><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>
+    </div>
+  </div></section>
+  <div class="band alt" style="padding-block:14px"><nav class="toc" aria-label="${T().secNav}">${T().secs.map(([id,t])=>`<button type="button" data-s="${id}">${t}</button>`).join("")}</nav></div>
+  ${sec("cosa", c.what.map(p=>`<p>${p}</p>`).join(""))}
+  ${sec("giorno", `<ol class="steps">${c.steps.map(li).join("")}</ol>`, 1)}
+  ${sec("prima", c.before.map(g=>`<h3>${g.h}</h3><ul class="chk">${g.items.map(li).join("")}</ul>`).join(""))}
+  ${sec("durante", `<ul class="chk">${c.during.map(li).join("")}</ul>`, 1)}
+  ${sec("dopo", c.after.map((p,j)=>`<p>${p}${c.afterGen[j]?" "+gen():""}</p>`).join(""))}
+  ${sec("rimandare", `<ul class="chk">${c.stop.map(li).join("")}</ul>`, 1)}
+  ${sec("domande", c.faq.map(([q,a])=>`<div class="qa"><b>${q}</b><p>${a}</p></div>`).join("") + (c.note?`<p class="note">${c.note}</p>`:""))}
+  ${tail(ORDER.filter(x=>x!==k))}`;
+}
+
+function tail(others){
+  const S = Object.fromEntries(T().secs);
+  return `<section class="band alt" id="s-dove"><div class="wrap where">
+    <div>
+      <h2>${S.dove}</h2>
+      ${T().book.map(p=>`<p>${p}</p>`).join("")}
+      ${others?`<nav class="other" aria-label="${T().others}">${others.map(x=>`<a href="#${x}"><span>${mini(x)}</span>${C[x].n} · <i lang="la">${C[x].motto}</i></a>`).join("")}</nav>`:""}
+    </div>
+    <div>
+      <address><span class="cap">Float Hub</span><br>346 Old Street, Lower Ground Floor<br>Shoreditch, London EC1V 9NQ<br>020 3871 3363<br>team@floathub.co.uk</address>
+      <p style="margin-top:10px"><a href="https://floathub.co.uk/">floathub.co.uk</a></p>
+      <footer>${T().foot}</footer>
+    </div>
+  </div></section>`;
+}
+
+function home(){
+  return `${langbar()}<section class="band"><div class="wrap">
+    <h1>${T().homeT}</h1>
+    <p class="tr">${T().homeS}</p>
+    <div class="pick">${ORDER.map(k=>`<a href="#${k}">${coin(k,true)}<span class="cap" lang="la">${C[k].motto}</span><small>${C[k].exp}</small></a>`).join("")}</div>
+  </div></section>${tail(null)}`;
+}
+
+const app = document.getElementById("app");
+function route(keep){
+  const k = location.hash.slice(1).toLowerCase();
+  const key = C[k] ? k : "home";
+  const y = window.scrollY;
+  document.documentElement.lang = LANG;
+  document.body.dataset.c = key;
+  app.innerHTML = key==="home" ? home() : page(key);
+  document.title = key==="home" ? T().title : C[key].motto;
+  window.scrollTo(0, keep===true ? y : 0);
+}
+app.addEventListener("click", e => {
+  const lb = e.target.closest("button[data-lang]");
+  if (lb) {
+    LANG = lb.dataset.lang; C = L[LANG];
+    try { localStorage.setItem("monete-lang", LANG); } catch(err) {}
+    route(true);
+    const nb = app.querySelector(`button[data-lang="${LANG}"]`); if (nb) nb.focus();
+    return;
+  }
+  const b = e.target.closest("button[data-s]");
+  if (!b) return;
+  const t = document.getElementById("s-"+b.dataset.s);
+  if (t) t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+window.addEventListener("hashchange", () => route());
+route();
+}
+</script>
+</body>
+</html>
