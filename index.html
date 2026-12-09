@@ -40,7 +40,7 @@ svg text{font-family:Cinzel,serif;font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:22px 0 0}
 .facts div{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .facts span{display:block;font-size:14px;color:var(--soft)}
-.facts strong{font-weight:600;font-size:21px;white-space:nowrap}
+.facts strong{display:block;font-weight:600;font-size:clamp(18px,4.8vw,21px);line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
 .toc{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:0 auto}
 .toc button{font:600 15px "Source Sans 3",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
 .toc button:hover{border-color:var(--acc)}
@@ -100,7 +100,7 @@ it: {
     tr: "È sbattuto dalle onde, ma non affonda.",
     exp: "Float · 60 minuti in vasca",
     why: "È il motto della città di Parigi, nato per una nave che resiste alla tempesta. Nella vasca di sale succede qualcosa di simile: galleggi senza fare alcuno sforzo, e per un'ora niente ti tira giù.",
-    facts: [["In vasca","60 min"],["Sale di Epsom","≈575 kg"],["Al centro, in tutto","≈1 h 40"],["Upgrade","90 min*"]],
+    facts: [["In vasca","60 min"],["Sale di Epsom","≈575 kg"],["Al centro, in tutto","≈1 h 40"],["Upgrade","90 min*"]],
     what: [
       "Una vasca chiusa e privata, il «pod», abbastanza grande da starci disteso comodo. Dentro c'è acqua con circa 575 kg di sale di Epsom (solfato di magnesio) disciolto: è così densa che il corpo galleggia da solo, con viso, petto e piedi fuori dall'acqua, senza muovere un muscolo.",
       "L'idea è togliere al cervello quasi tutti gli stimoli: niente gravità da gestire, niente luce, niente rumore. Si chiama deprivazione sensoriale (in inglese anche REST, Restricted Environmental Stimulation Therapy). La prima vasca di questo tipo la costruì il neuroscienziato John C. Lilly nel 1954.",
@@ -167,7 +167,7 @@ it: {
     tr: "Finché respiro, spero.",
     exp: "Ossigeno iperbarico · 60 minuti",
     why: "Un motto antichissimo, legato idealmente a Cicerone. Calza a una seduta che consiste proprio in questo: respirare, con calma, per un'ora.",
-    facts: [["Seduta","60 min"],["Pressione","1,5 ATA"],["Ossigeno","≈96%"],["Come stare a","≈5 m sott'acqua"]],
+    facts: [["Seduta","60 min"],["Pressione","1,5 ATA"],["Ossigeno","≈96%"],["Come stare a","≈5 m sott'acqua"]],
     what: [
       "HBOT sta per Hyperbaric Oxygen Therapy, ossigenoterapia iperbarica. Ti distendi in una camera morbida e trasparente, la London Oxygen Suite (quella nella foto del pacchetto), che viene portata a 1,5 atmosfere: la stessa pressione che sentiresti a circa 5 metri sott'acqua.",
       "Dentro respiri ossigeno quasi puro, circa il 96%, invece dell'aria normale che ne contiene il 21%. Sotto pressione il sangue riesce a sciogliere più ossigeno del solito: è il principio dell'ossigenoterapia iperbarica, che negli ospedali si usa a pressioni più alte e per scopi medici.",
@@ -224,7 +224,7 @@ it: {
     tr: "Dopo le tenebre, la luce.",
     exp: "Luce rossa · 20 minuti",
     why: "Viene dal Libro di Giobbe nella Vulgata ed è il motto di Ginevra. A dicembre, quando le giornate sono più buie, ha un tocco natalizio in più.",
-    facts: [["Seduta","20 min"],["LED","≈26.000"],["Lunghezze d'onda","4"],["Potenza","≈80 mW/cm²"]],
+    facts: [["Seduta","20 min"],["LED","≈26.000"],["Lunghezze d'onda","4"],["Potenza","≈80 mW/cm²"]],
     what: [
       "Ti distendi su un lettino, il FloatLightPBM, con circa 26.000 LED che ti avvolgono e lavorano su tutto il corpo. La luce arriva a impulsi su quattro lunghezze d'onda: 630 e 660 nanometri (rosso, visibile) e 830 e 940 nanometri (vicino infrarosso, invisibile all'occhio).",
       "Si chiama fotobiomodulazione. La spiegazione più diffusa è che questa luce venga assorbita dai mitocondri, le «centrali energetiche» delle cellule: il rosso agisce più in superficie, l'infrarosso arriva più in profondità. Gli effetti, se ci sono, si accumulano con le sedute.",
@@ -277,7 +277,7 @@ en: {
     tr: "Tossed by the waves, but never sinks.",
     exp: "Float · 60 minutes in the pod",
     why: "It is the motto of the city of Paris, born from a ship that rides out the storm. The salt pod does something similar: you float without any effort, and for an hour nothing pulls you under.",
-    facts: [["In the pod","60 min"],["Epsom salt","≈575 kg"],["At the centre, in total","≈1 h 40"],["Upgrade","90 min*"]],
+    facts: [["In the pod","60 min"],["Epsom salt","≈575 kg"],["At the centre, in total","≈1 h 40"],["Upgrade","90 min*"]],
     what: [
       "A closed, private tank, the “pod”, big enough to lie stretched out comfortably. It holds water with about 575 kg of Epsom salt (magnesium sulphate) dissolved in it: so dense that your body floats on its own, face, chest and feet above the surface, without moving a muscle.",
       "The idea is to take almost every stimulus away from the brain: no gravity to manage, no light, no noise. It is called sensory deprivation, or REST (Restricted Environmental Stimulation Therapy). The first tank of this kind was built by neuroscientist John C. Lilly in 1954.",
@@ -344,7 +344,7 @@ en: {
     tr: "While I breathe, I hope.",
     exp: "Hyperbaric oxygen · 60 minutes",
     why: "An ancient motto, linked in spirit to Cicero. It fits a session that is exactly that: breathing, calmly, for an hour.",
-    facts: [["Session","60 min"],["Pressure","1.5 ATA"],["Oxygen","≈96%"],["Like being","≈5 m underwater"]],
+    facts: [["Session","60 min"],["Pressure","1.5 ATA"],["Oxygen","≈96%"],["Like being","≈5 m underwater"]],
     what: [
       "HBOT stands for Hyperbaric Oxygen Therapy. You lie down in a soft, transparent chamber, the London Oxygen Suite (the one in the pack's photo), which is brought to 1.5 atmospheres: the same pressure you would feel about 5 metres underwater.",
       "Inside you breathe almost pure oxygen, about 96%, instead of normal air, which has 21%. Under pressure the blood can dissolve more oxygen than usual: that is the principle of hyperbaric oxygen therapy, which hospitals use at higher pressures and for medical purposes.",
@@ -401,7 +401,7 @@ en: {
     tr: "After darkness, light.",
     exp: "Red light · 20 minutes",
     why: "It comes from the Book of Job in the Vulgate and is the motto of Geneva. In December, when the days are darkest, it has an extra Christmas touch.",
-    facts: [["Session","20 min"],["LEDs","≈26,000"],["Wavelengths","4"],["Power","≈80 mW/cm²"]],
+    facts: [["Session","20 min"],["LEDs","≈26,000"],["Wavelengths","4"],["Power","≈80 mW/cm²"]],
     what: [
       "You lie on a bed, the FloatLightPBM, with about 26,000 LEDs that surround you and work on your whole body. The light comes in pulses at four wavelengths: 630 and 660 nanometres (red, visible) and 830 and 940 nanometres (near infrared, invisible to the eye).",
       "It is called photobiomodulation. The most common explanation is that this light is absorbed by the mitochondria, the “power stations” of the cells: red works closer to the surface, infrared reaches deeper. Any effects build up over sessions.",
@@ -454,7 +454,7 @@ es: {
     tr: "Lo baten las olas, pero no se hunde.",
     exp: "Flotación · 60 minutos en la cápsula",
     why: "Es el lema de la ciudad de París, nacido de un barco que resiste la tormenta. En la cápsula de sal pasa algo parecido: flotas sin ningún esfuerzo, y durante una hora nada te hunde.",
-    facts: [["En la cápsula","60 min"],["Sal de Epsom","≈575 kg"],["En el centro, en total","≈1 h 40"],["Mejora","90 min*"]],
+    facts: [["En la cápsula","60 min"],["Sal de Epsom","≈575 kg"],["En el centro, en total","≈1 h 40"],["Mejora","90 min*"]],
     what: [
       "Una cápsula cerrada y privada, el «pod», lo bastante grande para estar tumbado cómodamente. Dentro hay agua con unos 575 kg de sal de Epsom (sulfato de magnesio) disuelta: es tan densa que el cuerpo flota solo, con la cara, el pecho y los pies fuera del agua, sin mover un músculo.",
       "La idea es quitarle al cerebro casi todos los estímulos: ni gravedad que gestionar, ni luz, ni ruido. Se llama privación sensorial (en inglés también REST, Restricted Environmental Stimulation Therapy). El primer tanque de este tipo lo construyó el neurocientífico John C. Lilly en 1954.",
@@ -521,7 +521,7 @@ es: {
     tr: "Mientras respiro, tengo esperanza.",
     exp: "Oxígeno hiperbárico · 60 minutos",
     why: "Un lema antiquísimo, ligado idealmente a Cicerón. Encaja con una sesión que consiste justamente en eso: respirar, con calma, durante una hora.",
-    facts: [["Sesión","60 min"],["Presión","1,5 ATA"],["Oxígeno","≈96%"],["Como estar a","≈5 m bajo el agua"]],
+    facts: [["Sesión","60 min"],["Presión","1,5 ATA"],["Oxígeno","≈96%"],["Como estar a","≈5 m bajo el agua"]],
     what: [
       "HBOT significa Hyperbaric Oxygen Therapy, oxigenoterapia hiperbárica. Te tumbas en una cámara blanda y transparente, la London Oxygen Suite (la de la foto del paquete), que se lleva a 1,5 atmósferas: la misma presión que sentirías a unos 5 metros bajo el agua.",
       "Dentro respiras oxígeno casi puro, alrededor del 96%, en lugar del aire normal, que tiene un 21%. Bajo presión la sangre puede disolver más oxígeno de lo habitual: es el principio de la oxigenoterapia hiperbárica, que en los hospitales se usa a presiones más altas y con fines médicos.",
@@ -578,7 +578,7 @@ es: {
     tr: "Después de las tinieblas, la luz.",
     exp: "Luz roja · 20 minutos",
     why: "Viene del Libro de Job en la Vulgata y es el lema de Ginebra. En diciembre, cuando los días son más oscuros, tiene un toque navideño extra.",
-    facts: [["Sesión","20 min"],["LED","≈26.000"],["Longitudes de onda","4"],["Potencia","≈80 mW/cm²"]],
+    facts: [["Sesión","20 min"],["LED","≈26.000"],["Longitudes de onda","4"],["Potencia","≈80 mW/cm²"]],
     what: [
       "Te tumbas en una camilla, la FloatLightPBM, con unos 26.000 LED que te rodean y trabajan sobre todo el cuerpo. La luz llega en pulsos en cuatro longitudes de onda: 630 y 660 nanómetros (rojo, visible) y 830 y 940 nanómetros (infrarrojo cercano, invisible para el ojo).",
       "Se llama fotobiomodulación. La explicación más extendida es que esta luz la absorben las mitocondrias, las «centrales energéticas» de las células: el rojo actúa más en superficie, el infrarrojo llega más profundo. Los efectos, si los hay, se acumulan con las sesiones.",
